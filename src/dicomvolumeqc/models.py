@@ -71,6 +71,9 @@ class SeriesMeta:
     slice_positions: tuple[float, ...] = ()
     instance_numbers: tuple[int, ...] = ()
     duplicate_slices: int = 0
+    repeated_positions: int = 0
+    sideways_drift_mm: float = 0.0
+    padded_voxels: int = 0
     inconsistent_geometry: bool = False
     constant_volume: bool = False
     mask_path: str | None = None

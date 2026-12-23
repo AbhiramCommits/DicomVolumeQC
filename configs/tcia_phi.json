@@ -1,0 +1,96 @@
+{
+  "collection": "Pseudo-PHI-DICOM-Data",
+  "licence": "Creative Commons Attribution 4.0 International License",
+  "series": [
+    {
+      "PatientID": "Pseudo-PHI-004",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.556300919092351614918022419189",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.908280910349343034469562931670",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "PARENCHYMAL PHASE",
+      "ImageCount": 152,
+      "FileSize": 80192490
+    },
+    {
+      "PatientID": "Pseudo-PHI-010",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.272291997869536712755569210243",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.150726169700362683111630632617",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "NEPHRO  4.0  B40f  M_0.4",
+      "ImageCount": 107,
+      "FileSize": 56533814
+    },
+    {
+      "PatientID": "Pseudo-PHI-020",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.221843950143374409079100187509",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.221444752222379348989792470837",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "Surview Test",
+      "ImageCount": 5,
+      "FileSize": 3417960
+    },
+    {
+      "PatientID": "Pseudo-PHI-014",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.747640813546474991688004814833",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.153468882187660986881241722199",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 2,
+      "FileSize": 4387760
+    },
+    {
+      "PatientID": "Pseudo-PHI-011",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.802887517301386257056463510538",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.8700.9668.224201572909313657622788295109",
+      "Manufacturer": "TOSHIBA",
+      "SeriesDescription": null,
+      "ImageCount": 2,
+      "FileSize": 876768
+    },
+    {
+      "PatientID": "6670427471",
+      "StudyInstanceUID": "2.25.98718517033909690319037131654713425398",
+      "SeriesInstanceUID": "2.25.10951537720107263456062230200372018678",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "NEPHRO  4.0  B40f  M_0.4",
+      "ImageCount": 107,
+      "FileSize": 56487382
+    },
+    {
+      "PatientID": "3209648408",
+      "StudyInstanceUID": "2.25.186760260011452398476108131496539831798",
+      "SeriesInstanceUID": "2.25.45367868844278747809947145409050295798",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "PARENCHYMAL PHASE Sep1999",
+      "ImageCount": 152,
+      "FileSize": 80097630
+    },
+    {
+      "PatientID": "6774825273",
+      "StudyInstanceUID": "2.25.256250229994997084691645664008024473078",
+      "SeriesInstanceUID": "2.25.232511389993471801710506250184624291318",
+      "Manufacturer": "TOSHIBA",
+      "SeriesDescription": null,
+      "ImageCount": 2,
+      "FileSize": 875404
+    },
+    {
+      "PatientID": "9189822998",
+      "StudyInstanceUID": "2.25.144594706293612984382396531662084750838",
+      "SeriesInstanceUID": "2.25.110315838408248624082166543013557943798",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "Surview Test",
+      "ImageCount": 5,
+      "FileSize": 3414180
+    },
+    {
+      "PatientID": "8155012288",
+      "StudyInstanceUID": "2.25.27157770470249991394859340106290544118",
+      "SeriesInstanceUID": "2.25.138715083337522222202549203339113512438",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 2,
+      "FileSize": 4386308
+    }
+  ]
+}

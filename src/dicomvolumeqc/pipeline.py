@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,6 +13,7 @@ from typing import Any
 
 from dicomvolumeqc.config import PreprocessConfig
 from dicomvolumeqc.deid import (
+    collect_names,
     collect_patient_ids,
     deidentify_dataset,
     scan_corpus,
@@ -34,20 +35,28 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n")
 
 
-def prepare_passing(
+def iter_prepared(
     refs: list[SeriesRef], report: QCReport, config: PreprocessConfig
-) -> list[PreparedVolume]:
-    """Preprocess only series that were not quarantined."""
+) -> Iterator[PreparedVolume]:
+    """Preprocess the series that were not quarantined, one at a time.
+
+    A prepared chest CT is around 200 MB, so a collection does not fit in memory.
+    """
     by_uid = {ref.series_uid: ref for ref in refs}
-    prepared: list[PreparedVolume] = []
     for result in report.series:
         if result.verdict == Verdict.QUARANTINE:
             continue
         ref = by_uid.get(result.series_uid)
         if ref is None:
             raise DvqcError(f"QC result has no matching series reference: {result.series_uid}")
-        prepared.append(preprocess_series(ref, config))
-    return prepared
+        yield preprocess_series(ref, config)
+
+
+def prepare_passing(
+    refs: list[SeriesRef], report: QCReport, config: PreprocessConfig
+) -> list[PreparedVolume]:
+    """All prepared series at once, for small collections."""
+    return list(iter_prepared(refs, report, config))
 
 
 def run_export(
@@ -76,21 +85,21 @@ def run_export(
     log(f"qc: {report.counts}")
 
     started = time.perf_counter()
-    prepared = prepare_passing(refs, report, config)
-    stage_seconds["prepare"] = time.perf_counter() - started
-    log(f"prepare: {len(prepared)} series resampled to {config.target_spacing_mm} mm")
-
-    started = time.perf_counter()
     split = patient_disjoint_split(
-        [item.meta for item in prepared], config.split_ratio_map, config.seed
+        [r.meta for r in report.series if r.meta and r.verdict != Verdict.QUARANTINE],
+        config.split_ratio_map,
+        config.seed,
     )
     stage_seconds["split"] = time.perf_counter() - started
     log(f"split: {split.counts()}")
 
     started = time.perf_counter()
-    export = export_dataset(prepared, split, report, config, export_dir)
-    stage_seconds["export"] = time.perf_counter() - started
-    log(f"export: {export.records} records, {export.files} files")
+    export = export_dataset(iter_prepared(refs, report, config), split, report, config, export_dir)
+    stage_seconds["prepare_and_export"] = time.perf_counter() - started
+    log(
+        f"export: {export.records} series resampled to {config.target_spacing_mm} mm, "
+        f"{export.files} files"
+    )
 
     started = time.perf_counter()
     verification = verify_manifest(export_dir)
@@ -102,16 +111,17 @@ def run_export(
     if not verification.ok:
         raise DvqcError("manifest verification failed: " + "; ".join(verification.problems))
 
+    records = json.loads(Path(export.manifest_json).read_text())["records"]
     geometry_examples = [
         {
-            "series": item.series_uid,
-            "source_shape": list(item.source_shape),
-            "source_spacing_mm": [round(float(v), 6) for v in item.source_spacing],
-            "prepared_shape": list(item.image.shape),
-            "prepared_spacing_mm": [round(float(v), 6) for v in item.image.spacing],
-            "mask_dice": None if item.mask_dice is None else round(float(item.mask_dice), 6),
+            "series": record["series_pseudonym"],
+            "source_shape": record["source_shape"],
+            "source_spacing_mm": record["source_spacing_mm"],
+            "prepared_shape": record["voxel_shape"],
+            "prepared_spacing_mm": record["spacing_mm"],
+            "mask_dice": record["mask_dice"],
         }
-        for item in prepared[:3]
+        for record in records[:3]
     ]
 
     return {
@@ -123,7 +133,7 @@ def run_export(
             "report_csv": str(reports / "qc_report.csv"),
             "report_json": str(reports / "qc_report.json"),
         },
-        "prepared_series": len(prepared),
+        "prepared_series": export.records,
         "geometry_examples": geometry_examples,
         "split": {
             "seed": config.seed,
@@ -167,7 +177,7 @@ def run_pipeline(
     original_ids = collect_patient_ids(raw_dir)
     leaks_before = scan_corpus(raw_dir)
     deid_summary = deidentify_dataset(raw_dir, deid_dir, config.deid_salt, crosswalk)
-    leaks_after = scan_corpus(deid_dir, original_ids=original_ids)
+    leaks_after = scan_corpus(deid_dir, original_ids, collect_names(raw_dir))
     timings["deid"] = time.perf_counter() - stage
     log(
         f"deid: {deid_summary.files_processed} files, "

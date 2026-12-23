@@ -15,6 +15,8 @@ from dicomvolumeqc.geometry import (
     check_consistency,
     check_corrupt,
     check_orientation_cosines,
+    check_repeated_positions,
+    check_sheared_stack,
     check_slice_count,
     check_slice_gap,
     check_spacing,
@@ -173,6 +175,18 @@ class RuleRegistry:
                 "Two or more slices have identical pixel payloads.",
                 Severity.FAIL,
                 duplicates,
+            ),
+            (
+                "REPEATED_POSITIONS",
+                "Two or more slices share one position (repeat scans or phases).",
+                Severity.FAIL,
+                lambda meta, volume: check_repeated_positions(meta),
+            ),
+            (
+                "SHEARED_STACK",
+                "Slices shift sideways by more than a pixel (tilted gantry).",
+                Severity.FAIL,
+                lambda meta, volume: check_sheared_stack(meta),
             ),
             (
                 "NON_AXIAL",

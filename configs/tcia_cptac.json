@@ -1,0 +1,330 @@
+{
+  "collection": "CPTAC-LUAD",
+  "licence": "Creative Commons Attribution 4.0 International License",
+  "series": [
+    {
+      "PatientID": "C3L-02515",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.218024775864336733683644417303",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.222751041402610322644964911342",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "CTAC",
+      "ImageCount": 207,
+      "FileSize": 109438730
+    },
+    {
+      "PatientID": "C3L-02515",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.218024775864336733683644417303",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.991417038628798090542901716059",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 1,
+      "FileSize": 3423030
+    },
+    {
+      "PatientID": "C3L-01924",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.724445823973619697893359712806",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.296574238758613435280276605047",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SAGITTAL",
+      "ImageCount": 177,
+      "FileSize": 93356804
+    },
+    {
+      "PatientID": "C3L-01924",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.724445823973619697893359712806",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.248672402214095835393361868433",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "CORONAL",
+      "ImageCount": 135,
+      "FileSize": 71204490
+    },
+    {
+      "PatientID": "C3L-01924",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.724445823973619697893359712806",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.164103256998540792768362973673",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "Chest w/o standard",
+      "ImageCount": 57,
+      "FileSize": 30154254
+    },
+    {
+      "PatientID": "C3L-01924",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.724445823973619697893359712806",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.1427.5885.127115181516714730919722817931",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 2,
+      "FileSize": 2939406
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.113673973372946279278607014230",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "CTA CHEST ST  SS40",
+      "ImageCount": 60,
+      "FileSize": 31749288
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.507026801918251597122742708568",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SAG MIP 2X1",
+      "ImageCount": 50,
+      "FileSize": 26377706
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.201147756535776561792222678880",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "CTA CHEST LUNG SS30",
+      "ImageCount": 40,
+      "FileSize": 21166174
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.160940554064309844513443782655",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "COR MIP 2X1",
+      "ImageCount": 53,
+      "FileSize": 27960430
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.277678045118923264828131588167",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 2,
+      "FileSize": 2126096
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.217067462575186050396304435634",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.303403579510665155847346687556",
+      "Manufacturer": "GE MEDICAL SYSTEMS",
+      "SeriesDescription": "Smart Prep Series",
+      "ImageCount": 4,
+      "FileSize": 2116130
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.906267766834822203914369832116",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727480
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.778176483096394302433703549144",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 29,
+      "FileSize": 15311768
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.126213847743399359632187081265",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 44,
+      "FileSize": 23230762
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.255280200012368328378095473069",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727272
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.236140889052940643011578585758",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727480
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.348575444031647549107838689699",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727480
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.502920793870825312253734031758",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 57,
+      "FileSize": 30095430
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.332795596396544498196769025846",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727430
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.127628708577413603504988756765",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "SCOUT",
+      "ImageCount": 13,
+      "FileSize": 8809780
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.248210736762919271891910477949",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 29,
+      "FileSize": 15311768
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.163034506917971037582543788529",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727480
+    },
+    {
+      "PatientID": "C3L-00422",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.270699852307729976485908711462",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2857.5885.181360059108542191897630972590",
+      "Manufacturer": "Philips",
+      "SeriesDescription": "PRE BX",
+      "ImageCount": 26,
+      "FileSize": 13727480
+    },
+    {
+      "PatientID": "C3N-03911",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.335336004268998284504521810866",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.232657327634276291800803499054",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Biopsy  2.4  B31s",
+      "ImageCount": 45,
+      "FileSize": 23735340
+    },
+    {
+      "PatientID": "C3N-03911",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.335336004268998284504521810866",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.139312258327173345522845026902",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Biopsy  2.4  B31s",
+      "ImageCount": 6,
+      "FileSize": 3164692
+    },
+    {
+      "PatientID": "C3N-03911",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.335336004268998284504521810866",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.296747338356051957503377050045",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Biopsy  2.4  B31s",
+      "ImageCount": 27,
+      "FileSize": 14241084
+    },
+    {
+      "PatientID": "C3N-03911",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.335336004268998284504521810866",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.167146036497439644142138554366",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Topogram  0.6  T20f",
+      "ImageCount": 1,
+      "FileSize": 527214
+    },
+    {
+      "PatientID": "C3N-03911",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.335336004268998284504521810866",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.2932.1975.619156556509951983460034729719",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Spiral  1.5  B41s",
+      "ImageCount": 101,
+      "FileSize": 53279522
+    },
+    {
+      "PatientID": "C3L-03721",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.343500412784628582033899035078",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.322120217265357248613769992750",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "SOFT TISSUE",
+      "ImageCount": 71,
+      "FileSize": 37482374
+    },
+    {
+      "PatientID": "C3L-03721",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.343500412784628582033899035078",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.160304984972522720334727096658",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "LUNG",
+      "ImageCount": 67,
+      "FileSize": 35366800
+    },
+    {
+      "PatientID": "C3L-03721",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.343500412784628582033899035078",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.247838739008424921957330459897",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "CORONAL",
+      "ImageCount": 55,
+      "FileSize": 37309320
+    },
+    {
+      "PatientID": "C3L-03721",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.343500412784628582033899035078",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.4320.5885.272212804155820036400757181148",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Topogram  0.6  T20s",
+      "ImageCount": 2,
+      "FileSize": 1054826
+    },
+    {
+      "PatientID": "C3N-01799",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.102951504106626126486181645076",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.155364834599121697733963344815",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "CHEST  3.0  B40f",
+      "ImageCount": 69,
+      "FileSize": 36435292
+    },
+    {
+      "PatientID": "C3N-01799",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.102951504106626126486181645076",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.260591724082723056287670032593",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Topogram  1.2  T20s",
+      "ImageCount": 1,
+      "FileSize": 527718
+    },
+    {
+      "PatientID": "C3N-01799",
+      "StudyInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.102951504106626126486181645076",
+      "SeriesInstanceUID": "1.3.6.1.4.1.14519.5.2.1.7085.2626.322008261116211208021344260843",
+      "Manufacturer": "SIEMENS",
+      "SeriesDescription": "Biopsy  4.8  B30s",
+      "ImageCount": 48,
+      "FileSize": 25341696
+    }
+  ]
+}
