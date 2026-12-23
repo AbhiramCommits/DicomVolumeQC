@@ -140,9 +140,15 @@ A mask goes beside its series as `<name>_mask.nii.gz`. A missing mask is only a 
 
 ## What I learned
 
-- TODO
-- TODO
-- TODO
+- **An audit can't share its blind spots with the code it checks.** Mine used the same short tag list as the cleaner, so it
+  reported zero leaks while 19 of 485 planted values were still there. Three are left now that both follow the DICOM standard.
+- **Real scans break rules that synthetic ones pass.** GE scanners fill the corners with -3024 HU, which failed my density check
+  even though the scans were fine.
+- **A false pass is worse than a false alarm.** Two repeat biopsy scans were stacked into one volume and exported. Slices that
+  share a position are now quarantined.
+- **Zero is a real value in CT.** Filling empty space with 0 HU filled it with water. It has to be air.
+- **I can fix a rule without loosening it.** The extra scans pass because padding is now read correctly. I did not change any
+  threshold.
 
 ## Licence and data
 
