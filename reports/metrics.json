@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-15T05:22:48+00:00",
-  "measured_code_commit": "2896454df5532a7fa50bcad5703171d3308b6eb2",
+  "generated_at": "2026-12-23T13:34:25+00:00",
+  "measured_code_commit": "bd302406d48a2e65a2fc27018edddf73fd22874d",
   "corpus": {
     "series": 17,
     "patients": 8,
@@ -19,6 +19,7 @@
       "MASK_GRID_MISMATCH": 2,
       "NONUNIFORM_SPACING": 2,
       "NON_AXIAL": 1,
+      "REPEATED_POSITIONS": 1,
       "SLICE_GAP": 2,
       "TOO_FEW_SLICES": 1
     }
@@ -36,7 +37,7 @@
     "window_preset": "soft_tissue",
     "examples": [
       {
-        "series": "2.25.173656343130482798960588632667807626283",
+        "series": "2.25.231835931962368615920053810614124981435",
         "source_shape": [
           12,
           64,
@@ -57,10 +58,10 @@
           1.0,
           1.0
         ],
-        "mask_dice": 0.95376
+        "mask_dice": 0.953759621
       },
       {
-        "series": "2.25.252318145898088516658108972656759028679",
+        "series": "2.25.267166058673463465114035807942691723335",
         "source_shape": [
           20,
           64,
@@ -81,10 +82,10 @@
           1.0,
           1.0
         ],
-        "mask_dice": 0.969739
+        "mask_dice": 0.969739252
       },
       {
-        "series": "2.25.108531885065438857836140060909835761242",
+        "series": "2.25.295945978265885525236026982368805804597",
         "source_shape": [
           18,
           64,
@@ -105,7 +106,7 @@
           1.0,
           1.0
         ],
-        "mask_dice": 0.958524
+        "mask_dice": 0.958523736
       }
     ],
     "mask_roundtrip_dice": {
@@ -133,16 +134,16 @@
     "files": 18,
     "manifest_verified": true,
     "digest_ok": true,
-    "manifest_digest": "0dfde5e4bd6a9ac38f42517f4918d09e2c0b8ce16fc5f3cf940f84ab128d8b41",
+    "manifest_digest": "78dc83881a23bb51bb1832b6fb1eb337047286eb2b6edc5d642df68411fa9043",
     "config_hash": "fa05c3b2f7e74dd5d93f40c03c8ff44da5432cc619b5a3eb4126a1f808ff34d0"
   },
   "tests": {
-    "count": 145,
-    "coverage_percent": 96.3724,
+    "count": 156,
+    "coverage_percent": 96.4567,
     "coverage_fail_under": 85
   },
   "runtime": {
-    "pipeline_internal_seconds": 2.201878,
-    "end_to_end_wall_clock_seconds": 3.126
+    "pipeline_internal_seconds": 3.855721,
+    "end_to_end_wall_clock_seconds": 4.644
   }
 }
