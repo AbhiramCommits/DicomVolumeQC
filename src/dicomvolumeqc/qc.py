@@ -59,6 +59,7 @@ class SeriesQC:
                     "n_slices": self.meta.n_slices,
                     "volume_shape": list(self.meta.volume_shape),
                     "slice_spacing_median_mm": round(self.meta.slice_spacing_median, 6),
+                    "padded_voxels": self.meta.padded_voxels,
                 }
             )
         return payload

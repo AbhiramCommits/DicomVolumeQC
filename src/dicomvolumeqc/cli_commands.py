@@ -4,17 +4,18 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from dicomvolumeqc.config import PreprocessConfig
 from dicomvolumeqc.console import Console
-from dicomvolumeqc.deid import collect_patient_ids, deidentify_dataset, scan_corpus
+from dicomvolumeqc.deid import collect_names, collect_patient_ids, deidentify_dataset, scan_corpus
 from dicomvolumeqc.errors import DvqcError
 from dicomvolumeqc.fixtures import build_fixture_set
 from dicomvolumeqc.ingest import discover_series, load_volume
 from dicomvolumeqc.manifest import verify_manifest
-from dicomvolumeqc.pipeline import prepare_passing, run_export, run_pipeline
+from dicomvolumeqc.pipeline import iter_prepared, run_export, run_pipeline
 from dicomvolumeqc.qc import run_qc
 
 
@@ -102,13 +103,14 @@ def _cmd_deid(
     original_ids = collect_patient_ids(args.input)
     before = scan_corpus(args.input)
     summary = deidentify_dataset(args.input, args.out, config.deid_salt, args.crosswalk)
-    after = scan_corpus(args.out, original_ids=original_ids)
+    after = scan_corpus(args.out, original_ids, collect_names(args.input))
     reports = Path(args.reports)
     reports.mkdir(parents=True, exist_ok=True)
     payload = {
         "summary": summary.to_dict(),
         "leaks_before": len(before),
         "leaks_after": len(after),
+        "leaked_tags_after": dict(Counter(f"{leak.reason}:{leak.tag}" for leak in after)),
     }
     (reports / "deid_report.json").write_text(json.dumps(payload, indent=2) + "\n")
     console.table(
@@ -137,18 +139,21 @@ def _cmd_prepare(
 ) -> tuple[int, dict]:
     refs = discover_series(args.input)
     report = run_qc(refs, config) if refs else None
-    prepared = prepare_passing(refs, report, config) if report else []
+    prepared = [
+        (item.series_uid, item.source_shape, item.image.shape, item.image.spacing, item.mask_dice)
+        for item in (iter_prepared(refs, report, config) if report else ())
+    ]
     console.table(
         ["series_uid", "source_shape", "prepared_shape", "spacing_mm", "mask_dice"],
         [
             [
-                item.series_uid[-12:],
-                "x".join(str(v) for v in item.source_shape),
-                "x".join(str(v) for v in item.image.shape),
-                "x".join(f"{v:.2f}" for v in item.image.spacing),
-                "-" if item.mask_dice is None else f"{item.mask_dice:.4f}",
+                uid[-12:],
+                "x".join(str(v) for v in source),
+                "x".join(str(v) for v in shape),
+                "x".join(f"{v:.2f}" for v in spacing),
+                "-" if dice is None else f"{dice:.4f}",
             ]
-            for item in prepared
+            for uid, source, shape, spacing, dice in prepared
         ],
     )
     console.line(f"prepare: {len(prepared)} series prepared")
@@ -156,11 +161,11 @@ def _cmd_prepare(
         "prepared": len(prepared),
         "examples": [
             {
-                "source_shape": list(item.source_shape),
-                "prepared_shape": list(item.image.shape),
-                "mask_dice": item.mask_dice,
+                "source_shape": list(source),
+                "prepared_shape": list(shape),
+                "mask_dice": dice,
             }
-            for item in prepared
+            for _, source, shape, _, dice in prepared
         ],
     }
 

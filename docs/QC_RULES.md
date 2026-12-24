@@ -24,6 +24,8 @@ than the number of quarantined series.
 | `NONUNIFORM_SPACING` | FAIL | Jittered or inconsistent slice positions that break the regular-grid assumption. | spacing CV > `qc.spacing_cv_tolerance: 0.05` |
 | `SLICE_GAP` | FAIL | A dropped slice, visible as a gap in projected slice positions. | gap > `qc.gap_factor: 1.5` × median spacing |
 | `DUPLICATE_SLICES` | FAIL | Repeated pixel payloads (SHA-256 of each slice) that would bias training by duplication. | any duplicate |
+| `REPEATED_POSITIONS` | FAIL | Repeat scans or phases stored in one series, such as biopsy series that scan the same slab again and again. Stacked together they are not one volume. | any two slices within 1e-4 mm |
+| `SHEARED_STACK` | FAIL | A tilted gantry, where every slice is shifted sideways and a regular grid would distort the anatomy. `NON_AXIAL` misses tilts under 5°. | drift > one pixel |
 | `NON_AXIAL` | FAIL | Tilted acquisition geometry that the axial resampling path cannot safely normalize. | angle > `qc.axial_tolerance_deg: 5.0` |
 | `ORIENTATION_NOT_ORTHONORMAL` | FAIL | Direction cosines that are not unit length and mutually orthogonal. | 1e-3 tolerance |
 | `CORRUPT_FILES` | FAIL | Files whose headers read but whose PixelData cannot be decoded (short/truncated payload). | any unreadable slice |
@@ -44,6 +46,13 @@ volume, and are included in the same report:
 | `LOAD_FAILED` | FAIL | Volume reconstruction raised `GeometryError` (no readable slices, missing geometry tags, inconsistent array shapes). |
 | `MASK_UNREADABLE` | FAIL | The mask file exists but SimpleITK cannot read it as a 3D volume. |
 | `MASK_NOT_BINARY` | WARN | The mask contains labels outside `{0, 1}`; nearest-neighbour resampling preserves labels but binary Dice is not meaningful. |
+
+## Padding
+
+Some scanners fill the area outside the round scan field with a value far below air
+(-3024 HU on the GE scans tested). If the header declares it in `PixelPaddingValue`, it
+is set to -1024 HU before the rules run. Undeclared values are not touched, so they still
+raise `HU_OUT_OF_RANGE`. Declared padding that could be a real density is also left alone.
 
 ## Why these rules
 

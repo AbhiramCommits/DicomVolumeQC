@@ -12,6 +12,8 @@ import numpy as np
 
 from dicomvolumeqc.models import Finding, SeriesMeta, Severity
 
+POSITION_TOLERANCE_MM = 1e-4
+
 
 @dataclass(frozen=True)
 class GeometryTolerances:
@@ -118,7 +120,7 @@ def check_slice_gap(meta: SeriesMeta, tol: GeometryTolerances) -> list[Finding]:
     if positions.size < 2 or meta.slice_spacing_median <= 0:
         return []
     diffs = np.diff(positions)
-    positive = diffs[diffs > 1e-4]
+    positive = diffs[diffs > POSITION_TOLERANCE_MM]
     if not positive.size:
         return []
     max_gap = float(positive.max())
@@ -134,6 +136,38 @@ def check_slice_gap(meta: SeriesMeta, tol: GeometryTolerances) -> list[Finding]:
                 f"{tol.gap_factor:.2f}x median ({limit:.3f} mm)"
             ),
             observed=round(max_gap, 4),
+        )
+    ]
+
+
+def check_repeated_positions(meta: SeriesMeta) -> list[Finding]:
+    """Slices at one position are repeat scans or phases, not one volume."""
+    if meta.repeated_positions <= 0:
+        return []
+    return [
+        Finding(
+            code="REPEATED_POSITIONS",
+            severity=Severity.FAIL,
+            message=f"{meta.repeated_positions} slice(s) share a position with another slice",
+            observed=meta.repeated_positions,
+        )
+    ]
+
+
+def check_sheared_stack(meta: SeriesMeta) -> list[Finding]:
+    """A tilted gantry shifts each slice sideways, which a regular grid cannot hold."""
+    limit = min(meta.in_plane_spacing)
+    if meta.sideways_drift_mm <= limit:
+        return []
+    return [
+        Finding(
+            code="SHEARED_STACK",
+            severity=Severity.FAIL,
+            message=(
+                f"slices drift {meta.sideways_drift_mm:.2f} mm sideways across the stack; "
+                f"one pixel is {limit:.2f} mm"
+            ),
+            observed=round(meta.sideways_drift_mm, 4),
         )
     ]
 
@@ -184,6 +218,8 @@ def validate_geometry(
     findings.extend(check_orientation(meta, tol))
     findings.extend(check_spacing(meta, tol))
     findings.extend(check_slice_gap(meta, tol))
+    findings.extend(check_repeated_positions(meta))
+    findings.extend(check_sheared_stack(meta))
     findings.extend(check_consistency(meta))
     findings.extend(check_corrupt(meta))
     return findings

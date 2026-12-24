@@ -1,0 +1,44 @@
+{
+ "note": "The same scans run through the code as it was on main, before the fixes on this branch.",
+ "exported": 15,
+ "quarantined": 21,
+ "series_per_failed_rule": {
+  "DUPLICATE_SLICES": 1,
+  "HU_OUT_OF_RANGE": 5,
+  "INCONSISTENT_GEOMETRY": 5,
+  "NONUNIFORM_SPACING": 9,
+  "NON_AXIAL": 12,
+  "SLICE_GAP": 7,
+  "TOO_FEW_SLICES": 6
+ },
+ "audit": {
+  "cptac": "24 leaks in nested sequences; pipeline refused to continue",
+  "phi": "0 leaks reported"
+ },
+ "planted_values": {
+  "planted_values": {
+   "UIDs": 292,
+   "dates": 146,
+   "text": 47
+  },
+  "still_present": {
+   "UIDs": 9,
+   "dates": 0,
+   "text": 10
+  },
+  "still_present_tags": [
+   "ImageComments",
+   "IrradiationEventUID",
+   "ProcedureCodeSequence>CodeMeaning",
+   "ReferencedImageSequence>ReferencedSOPInstanceUID",
+   "ReferencedPerformedProcedureStepSequence>ReferencedSOPClassUID",
+   "ReferencedPerformedProcedureStepSequence>ReferencedSOPInstanceUID",
+   "ReferencedStudySequence>ReferencedSOPInstanceUID",
+   "ReferringPhysicianAddress",
+   "ReferringPhysicianTelephoneNumbers",
+   "SourceImageSequence>ReferencedSOPInstanceUID",
+   "StorageMediaFileSetUID",
+   "StudyDescription"
+  ]
+ }
+}

@@ -6,6 +6,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -93,7 +94,7 @@ def _safe_component(value: str, label: str) -> str:
 
 
 def export_dataset(
-    prepared: list[PreparedVolume],
+    prepared: Iterable[PreparedVolume],
     split: SplitResult,
     qc_report: QCReport,
     config: PreprocessConfig,
@@ -108,7 +109,7 @@ def export_dataset(
     verdicts = {result.series_uid: result for result in qc_report.series}
     records: list[dict[str, Any]] = []
     files = 0
-    for item in sorted(prepared, key=lambda p: (p.meta.patient_id, p.series_uid)):
+    for item in prepared:
         qc_result = verdicts.get(item.series_uid)
         if qc_result is None:
             raise DvqcError(f"no QC result for series {item.series_uid}")
@@ -159,6 +160,7 @@ def export_dataset(
             }
         )
 
+    records.sort(key=lambda r: (r["patient_pseudonym"], r["series_pseudonym"]))
     generated_at = datetime.now(UTC).isoformat(timespec="seconds")
     counts = {
         "series": len(records),

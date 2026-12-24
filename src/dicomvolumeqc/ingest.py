@@ -11,8 +11,10 @@ import pydicom
 from pydicom.dataset import Dataset
 
 from dicomvolumeqc.errors import GeometryError
-from dicomvolumeqc.geometry import validate_geometry
+from dicomvolumeqc.geometry import POSITION_TOLERANCE_MM, validate_geometry
 from dicomvolumeqc.models import SeriesMeta, SeriesRef, Volume
+
+AIR_HU = -1024.0
 
 _SKIP_SUFFIXES = {
     ".nii",
@@ -130,6 +132,25 @@ def _position(ds: Dataset, path: Path) -> np.ndarray:
     return values
 
 
+def _padding_mask(
+    ds: Dataset, pixels: np.ndarray, slope: float, intercept: float
+) -> np.ndarray | None:
+    """Pixels outside the scanned circle, filled with a declared value below air.
+
+    Some scanners write the padding value of signed images as unsigned (63536 for
+    -2000), so it is wrapped to the pixel type. Padding that could be a real density is
+    left alone.
+    """
+    declared = ds.get("PixelPaddingValue")
+    if declared is None:
+        return None
+    ends = [declared, ds.get("PixelPaddingRangeLimit", declared)]
+    low, high = sorted(int(v) for v in np.asarray(ends, dtype=np.int64).astype(pixels.dtype))
+    if max(low * slope, high * slope) + intercept >= AIR_HU:
+        return None
+    return (pixels >= low) & (pixels <= high)
+
+
 def load_volume(series_ref: SeriesRef) -> Volume:
     """Reconstruct a series into an HU volume sorted along the slice normal."""
     cache: list[tuple[Path, Dataset, np.ndarray]] = []
@@ -184,17 +205,26 @@ def load_volume(series_ref: SeriesRef) -> Volume:
         raise GeometryError(f"inconsistent Rows/Columns in series {series_ref.series_uid}")
 
     hu_slices = []
+    padded_voxels = 0
     hashes = []
     for _, ds, pixels in ordered:
         slope = float(getattr(ds, "RescaleSlope", 1.0))
         intercept = float(getattr(ds, "RescaleIntercept", 0.0))
-        hu_slices.append(pixels.astype(np.float32) * slope + intercept)
+        hu = pixels.astype(np.float32) * slope + intercept
+        padding = _padding_mask(ds, pixels, slope, intercept)
+        if padding is not None:
+            hu[padding] = AIR_HU
+            padded_voxels += int(np.count_nonzero(padding))
+        hu_slices.append(hu)
         hashes.append(hashlib.sha256(pixels.tobytes()).hexdigest())
     volume = np.stack(hu_slices).astype(np.float32, copy=False)
 
     positions = np.asarray([project(item) for item in ordered], dtype=float)
+    points = np.asarray([_position(ds, path) for path, ds, _ in ordered], dtype=float)
+    offsets = points - points[0]
+    sideways = offsets - np.outer(offsets @ normal, normal)
     diffs = np.diff(positions)
-    positive = diffs[diffs > 1e-4]
+    positive = diffs[diffs > POSITION_TOLERANCE_MM]
     if positive.size:
         spacing_z = float(np.median(positive))
         spacing_z_std = float(np.std(positive)) if positive.size > 1 else 0.0
@@ -229,6 +259,9 @@ def load_volume(series_ref: SeriesRef) -> Volume:
         instance_numbers=tuple(int(getattr(ds, "InstanceNumber", 0) or 0) for _, ds, _ in ordered),
         duplicate_slices=len(hashes) - len(set(hashes)),
         inconsistent_geometry=inconsistent,
+        repeated_positions=int(np.count_nonzero(diffs <= POSITION_TOLERANCE_MM)),
+        sideways_drift_mm=float(np.linalg.norm(sideways, axis=1).max()),
+        padded_voxels=padded_voxels,
         constant_volume=bool(float(np.ptp(volume)) < 1e-6),
         mask_path=str(series_ref.mask_path) if series_ref.mask_path else None,
         directory=str(series_ref.directory),

@@ -1,0 +1,522 @@
+{
+ "collection": "CPTAC-LUAD",
+ "licence": "Creative Commons Attribution 4.0 International License",
+ "series": 36,
+ "patients": 6,
+ "slices": 1635,
+ "exported": 17,
+ "quarantined": 19,
+ "series_per_failed_rule": {
+  "NON_AXIAL": 12,
+  "NONUNIFORM_SPACING": 9,
+  "SLICE_GAP": 7,
+  "TOO_FEW_SLICES": 6,
+  "REPEATED_POSITIONS": 6,
+  "INCONSISTENT_GEOMETRY": 5,
+  "SHEARED_STACK": 5,
+  "DUPLICATE_SLICES": 1
+ },
+ "manifest": {
+  "ok": true,
+  "files_checked": 17,
+  "digest_ok": true
+ },
+ "split": {
+  "train": {
+   "patients": 1,
+   "series": 12
+  },
+  "val": {
+   "patients": 3,
+   "series": 3
+  },
+  "test": {
+   "patients": 1,
+   "series": 2
+  }
+ },
+ "stage_seconds": {
+  "ingest": 1.73,
+  "qc": 9.4,
+  "split": 0.0,
+  "prepare_and_export": 28.29,
+  "verify": 3.31
+ },
+ "seconds_per_series": 1.19,
+ "deidentification": {
+  "cptac": {
+   "summary": {
+    "source": "data/tcia/cptac",
+    "destination": "data/tcia_deid/cptac",
+    "crosswalk": "reports/tcia/cptac/deid_crosswalk.csv",
+    "files_processed": 1635,
+    "series_count": 36,
+    "patient_count": 6,
+    "tags_blanked": 35752,
+    "tags_remapped": 8647,
+    "private_tags_removed": 72636,
+    "masks_copied": 0
+   },
+   "leaks_before": 120724,
+   "leaks_after": 0,
+   "leaked_tags_after": {}
+  },
+  "phi": {
+   "summary": {
+    "source": "data/tcia/phi",
+    "destination": "data/tcia_deid/phi",
+    "crosswalk": "reports/tcia/phi/deid_crosswalk.csv",
+    "files_processed": 536,
+    "series_count": 10,
+    "patient_count": 10,
+    "tags_blanked": 16360,
+    "tags_remapped": 3304,
+    "private_tags_removed": 6640,
+    "masks_copied": 0
+   },
+   "leaks_before": 25940,
+   "leaks_after": 0,
+   "leaked_tags_after": {}
+  }
+ },
+ "planted_values": {
+  "scans": 5,
+  "planted_values": {
+   "UIDs": 292,
+   "dates": 146,
+   "text": 47
+  },
+  "still_present": {
+   "UIDs": 0,
+   "dates": 0,
+   "text": 3
+  },
+  "still_present_tags": [
+   "ProcedureCodeSequence>CodeMeaning",
+   "StudyDescription"
+  ],
+  "slices_with_changed_technical_tags": {},
+  "technical_tags_checked": [
+   "ImageOrientationPatient",
+   "ImagePositionPatient",
+   "PixelSpacing",
+   "SliceThickness",
+   "Rows",
+   "Columns",
+   "RescaleSlope",
+   "RescaleIntercept",
+   "RescaleType",
+   "PixelPaddingValue",
+   "PixelRepresentation",
+   "BitsStored",
+   "KVP",
+   "ConvolutionKernel",
+   "GantryDetectorTilt",
+   "PatientPosition",
+   "ImageType",
+   "Modality",
+   "Manufacturer",
+   "ManufacturerModelName",
+   "InstanceNumber",
+   "WindowCenter",
+   "WindowWidth",
+   "SpacingBetweenSlices"
+  ]
+ },
+ "per_series": [
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.222751041402610322644964911342",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "CTAC",
+   "slices": 207,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 11709162
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.991417038628798090542901716059",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "SCOUT",
+   "slices": 1,
+   "exported": false,
+   "failed_rules": [
+    "NON_AXIAL",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.296574238758613435280276605047",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "SAGITTAL",
+   "slices": 177,
+   "exported": false,
+   "failed_rules": [
+    "INCONSISTENT_GEOMETRY",
+    "NONUNIFORM_SPACING",
+    "NON_AXIAL",
+    "SHEARED_STACK",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.248672402214095835393361868433",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "CORONAL",
+   "slices": 135,
+   "exported": false,
+   "failed_rules": [
+    "INCONSISTENT_GEOMETRY",
+    "NONUNIFORM_SPACING",
+    "NON_AXIAL",
+    "SHEARED_STACK",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.164103256998540792768362973673",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "Chest w/o standard",
+   "slices": 57,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 3179004
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.1427.5885.127115181516714730919722817931",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "SCOUT",
+   "slices": 2,
+   "exported": false,
+   "failed_rules": [
+    "INCONSISTENT_GEOMETRY",
+    "NON_AXIAL",
+    "SHEARED_STACK",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.113673973372946279278607014230",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "CTA CHEST ST  SS40",
+   "slices": 60,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 3346320
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.507026801918251597122742708568",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "SAG MIP 2X1",
+   "slices": 50,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "NON_AXIAL",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.201147756535776561792222678880",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "CTA CHEST LUNG SS30",
+   "slices": 40,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 2230880
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.160940554064309844513443782655",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "COR MIP 2X1",
+   "slices": 53,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "NON_AXIAL",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.277678045118923264828131588167",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "SCOUT",
+   "slices": 2,
+   "exported": false,
+   "failed_rules": [
+    "INCONSISTENT_GEOMETRY",
+    "NON_AXIAL",
+    "SHEARED_STACK",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.303403579510665155847346687556",
+   "maker": "GE MEDICAL SYSTEMS",
+   "description": "Smart Prep Series",
+   "slices": 4,
+   "exported": false,
+   "failed_rules": [
+    "REPEATED_POSITIONS"
+   ],
+   "padded_voxels": 223088
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.906267766834822203914369832116",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.778176483096394302433703549144",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 29,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.126213847743399359632187081265",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 44,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.255280200012368328378095473069",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.236140889052940643011578585758",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.348575444031647549107838689699",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.502920793870825312253734031758",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 57,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.332795596396544498196769025846",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.127628708577413603504988756765",
+   "maker": "Philips",
+   "description": "SCOUT",
+   "slices": 13,
+   "exported": false,
+   "failed_rules": [
+    "DUPLICATE_SLICES",
+    "NON_AXIAL",
+    "REPEATED_POSITIONS"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.248210736762919271891910477949",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 29,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.163034506917971037582543788529",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2857.5885.181360059108542191897630972590",
+   "maker": "Philips",
+   "description": "PRE BX",
+   "slices": 26,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2932.1975.232657327634276291800803499054",
+   "maker": "SIEMENS",
+   "description": "Biopsy  2.4  B31s",
+   "slices": 45,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "REPEATED_POSITIONS"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2932.1975.139312258327173345522845026902",
+   "maker": "SIEMENS",
+   "description": "Biopsy  2.4  B31s",
+   "slices": 6,
+   "exported": false,
+   "failed_rules": [
+    "REPEATED_POSITIONS"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2932.1975.296747338356051957503377050045",
+   "maker": "SIEMENS",
+   "description": "Biopsy  2.4  B31s",
+   "slices": 27,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "REPEATED_POSITIONS",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2932.1975.167146036497439644142138554366",
+   "maker": "SIEMENS",
+   "description": "Topogram  0.6  T20f",
+   "slices": 1,
+   "exported": false,
+   "failed_rules": [
+    "NON_AXIAL",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.2932.1975.619156556509951983460034729719",
+   "maker": "SIEMENS",
+   "description": "Spiral  1.5  B41s",
+   "slices": 101,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.4320.5885.322120217265357248613769992750",
+   "maker": "SIEMENS",
+   "description": "SOFT TISSUE",
+   "slices": 71,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.4320.5885.160304984972522720334727096658",
+   "maker": "SIEMENS",
+   "description": "LUNG",
+   "slices": 67,
+   "exported": true,
+   "failed_rules": [],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.4320.5885.247838739008424921957330459897",
+   "maker": "SIEMENS",
+   "description": "CORONAL",
+   "slices": 55,
+   "exported": false,
+   "failed_rules": [
+    "NON_AXIAL"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.4320.5885.272212804155820036400757181148",
+   "maker": "SIEMENS",
+   "description": "Topogram  0.6  T20s",
+   "slices": 2,
+   "exported": false,
+   "failed_rules": [
+    "INCONSISTENT_GEOMETRY",
+    "NON_AXIAL",
+    "SHEARED_STACK",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.7085.2626.155364834599121697733963344815",
+   "maker": "SIEMENS",
+   "description": "CHEST  3.0  B40f",
+   "slices": 69,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "SLICE_GAP"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.7085.2626.260591724082723056287670032593",
+   "maker": "SIEMENS",
+   "description": "Topogram  1.2  T20s",
+   "slices": 1,
+   "exported": false,
+   "failed_rules": [
+    "NON_AXIAL",
+    "TOO_FEW_SLICES"
+   ],
+   "padded_voxels": 0
+  },
+  {
+   "series": "1.3.6.1.4.1.14519.5.2.1.7085.2626.322008261116211208021344260843",
+   "maker": "SIEMENS",
+   "description": "Biopsy  4.8  B30s",
+   "slices": 48,
+   "exported": false,
+   "failed_rules": [
+    "NONUNIFORM_SPACING",
+    "REPEATED_POSITIONS"
+   ],
+   "padded_voxels": 0
+  }
+ ]
+}

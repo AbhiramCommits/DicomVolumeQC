@@ -27,3 +27,10 @@ reports/final_wall_clock.txt
 .DS_Store
 .idea/
 .vscode/
+
+# Downloaded scans and everything derived from them
+data/tcia/
+data/tcia_deid/
+export_tcia/
+reports/**/deid_crosswalk.csv
+reports/tcia/*/

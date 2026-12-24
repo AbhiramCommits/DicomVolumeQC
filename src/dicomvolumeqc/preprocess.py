@@ -10,7 +10,7 @@ import SimpleITK as sitk
 
 from dicomvolumeqc.config import WINDOW_PRESETS, PreprocessConfig, validate_config
 from dicomvolumeqc.errors import ConfigError, GeometryError
-from dicomvolumeqc.ingest import load_volume
+from dicomvolumeqc.ingest import AIR_HU, load_volume
 from dicomvolumeqc.models import SeriesMeta, SeriesRef, Volume
 
 _SITK_INTERPOLATORS: dict[str, int] = {
@@ -123,9 +123,12 @@ def apply_window(
 
 
 def resample_isotropic(
-    vol: Volume, target_spacing_mm: float, interpolator: str = "linear"
+    vol: Volume, target_spacing_mm: float, interpolator: str = "linear", outside: float = 0.0
 ) -> Volume:
-    """Resample to equal spacing in all axes, preserving origin and direction."""
+    """Resample to equal spacing in all axes, preserving origin and direction.
+
+    Voxels beyond the last source slice get ``outside``: 0 for masks, air for CT.
+    """
     target = float(target_spacing_mm)
     if target <= 0:
         raise ConfigError("target spacing must be greater than 0")
@@ -142,7 +145,7 @@ def resample_isotropic(
         image.GetOrigin(),
         (target, target, target),
         image.GetDirection(),
-        0.0,
+        outside,
         image.GetPixelID(),
     )
     array = sitk.GetArrayFromImage(output)
@@ -273,7 +276,9 @@ def preprocess_series(series_ref: SeriesRef, config: PreprocessConfig) -> Prepar
     """Load, resample to isotropic spacing, window, and align the mask."""
     validate_config(config)
     raw = load_volume(series_ref)
-    isotropic = resample_isotropic(raw, config.target_spacing_mm, config.interpolator)
+    isotropic = resample_isotropic(
+        raw, config.target_spacing_mm, config.interpolator, outside=AIR_HU
+    )
     if config.window_center is not None and config.window_width is not None:
         windowed = apply_window(isotropic, config.window_center, config.window_width)
     else:
